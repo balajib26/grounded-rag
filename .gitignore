@@ -1,0 +1,18 @@
+.env
+.DS_Store
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Regenerated from the dataset script. Do not commit paper text or indexes.
+data/raw/
+data/corpus/
+data/chunks/
+data/index/
+data/runs/
+
+# Keep the frozen question file and evidence-alignment notes.
+!data/eval/

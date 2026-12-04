@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded RAG flow</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 860px;
+      padding: 36px 20px 64px;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      color: #1c1c1c;
+      background: #f6f5f2;
+    }
+    h1, h2 {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: 1.7rem;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 32px 0 10px;
+    }
+    p, li {
+      line-height: 1.5;
+    }
+    .lede {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+    .frame {
+      background: #fff;
+      border: 1px solid #e3e0d8;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    object {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1136 / 1372;
+      border: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e3e0d8;
+    }
+    th {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h1>Grounded RAG</h1>
+  <p class="lede">Walk the chart top to bottom: labeled papers, two indexes, four systems, then one scorecard.</p>
+  <div class="frame">
+    <object data="flow.svg" type="image/svg+xml" aria-label="Flow from Qasper papers through retrieval, Grok 4.7, and the scorecard">
+      The diagram is in flow.svg, next to this file.
+    </object>
+  </div>
+  <h2>What you compare</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>System</th>
+        <th>What you say</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Closed book</td>
+        <td>Grok 4.7 answers with no document. This is the memory baseline.</td>
+      </tr>
+      <tr>
+        <td>BM25</td>
+        <td>Lexical search. Strong when the question repeats the paper’s wording.</td>
+      </tr>
+      <tr>
+        <td>Dense</td>
+        <td>Embedding search. There to catch paraphrases BM25 misses.</td>
+      </tr>
+      <tr>
+        <td>Hybrid</td>
+        <td>BM25 and dense fused. This is the system you would ship if it wins on dev.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Every system is scored on hit rate, citation precision, abstention, correctness, faithfulness, and cost. The judge is a second Grok 4.7 call, checked against 30 hand-labeled dev examples.</p>
+</body>
+</html>

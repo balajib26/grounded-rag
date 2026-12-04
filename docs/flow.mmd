@@ -1,0 +1,42 @@
+flowchart TD
+  papers["Qasper validation papers"] --> questions["Questions, gold answers, evidence quotes"]
+  questions --> split["Dev and test, split by paper"]
+  split --> chunks["Chunks, about 400 tokens"]
+  chunks --> gold["Gold chunk ids from evidence overlap"]
+
+  subgraph indexes [Indexes]
+    direction LR
+    bm25["BM25 index, local"]
+    dense["Dense index, xAI embeddings API"]
+  end
+  gold --> bm25
+  gold --> dense
+
+  subgraph systems [Four systems]
+    direction LR
+    closed["Closed book: grok-4.7, no chunks"]
+    lex["BM25, top 5"]
+    vec["Dense, top 5"]
+    hybrid["Hybrid, reciprocal rank fusion"]
+  end
+  bm25 --> lex
+  dense --> vec
+  bm25 --> hybrid
+  dense --> hybrid
+
+  subgraph answerpath [Answer and judge]
+    direction LR
+    answer["grok-4.7: answer, citations, abstain"]
+    human["30 hand-labeled dev examples"]
+    judge["Judge: grok-4.7, cited chunks only"]
+  end
+  lex --> answer
+  vec --> answer
+  hybrid --> answer
+  human --> judge
+  answer --> judge
+
+  metrics["Hit rate, citation precision, abstention, correctness, faithfulness, cost"]
+  closed --> metrics
+  answer --> metrics
+  judge --> metrics

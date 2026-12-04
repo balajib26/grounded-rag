@@ -1,0 +1,13 @@
+{
+  "name": "grounded-rag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Mermaid render for the grounded RAG interview diagram.",
+  "scripts": {
+    "diagram": "mmdc -i docs/flow.mmd -o docs/flow.svg -b white -w 1600"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.17.1",
+    "mermaid": "^11.17.2"
+  }
+}
